@@ -1,36 +1,146 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ApplyPilot ✈️
+
+> Your personal internship & job application command center.
+
+ApplyPilot is a full-stack web app that helps you organize and track every job/internship application in one place — with a visual Kanban board, a centralized profile, and a Chrome extension (coming soon) that autofills application forms so you never retype your details again.
+
+---
+
+## Features
+
+- **Kanban Board** — drag applications through stages (Applied → Interview → Offer → Rejected) at a glance
+- **Dashboard Overview** — stats and a summary of your pipeline
+- **Profile Manager** — store your name, email, phone, LinkedIn, GitHub, and more in one place
+- **Auth** — secure sign up / log in powered by Supabase Auth
+- **Chrome Extension** *(coming soon)* — reads your profile and autofills internship application forms across the web
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | [Next.js 16](https://nextjs.org) (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 |
+| UI Components | Radix UI + `shadcn/ui` patterns |
+| Backend / DB | [Supabase](https://supabase.com) (Postgres + Auth) |
+| Icons | Lucide React |
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- A free [Supabase](https://supabase.com) account
+
+### 1. Clone & install
+
+```bash
+git clone https://github.com/SaiiiKumarrr05/ApplyPilot.git
+cd ApplyPilot
+npm install
+```
+
+### 2. Set up Supabase
+
+1. Create a new project at [supabase.com](https://supabase.com)
+2. In the Supabase dashboard, go to **SQL Editor → New query**
+3. Paste the contents of `supabase-schema.sql` and click **Run**
+4. Go to **Settings → API** and copy your **Project URL** and **anon/public key**
+
+### 3. Configure environment variables
+
+```bash
+cp .env.local.example .env.local
+```
+
+Edit `.env.local`:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+### 4. Enable Email auth
+
+In Supabase → **Authentication → Providers**, make sure **Email** is enabled.  
+For local development, you can disable "Confirm email" under **Auth Settings → Email** to skip email verification.
+
+### 5. Run the app
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```
+applypilot/
+├── app/
+│   ├── (auth)/
+│   │   ├── login/page.tsx        # Login page
+│   │   └── signup/page.tsx       # Signup page
+│   ├── dashboard/
+│   │   ├── layout.tsx            # Dashboard layout (auth guard)
+│   │   ├── page.tsx              # Overview / stats
+│   │   ├── board/page.tsx        # Kanban board
+│   │   └── profile/page.tsx      # Profile form
+│   ├── layout.tsx                # Root layout
+│   └── page.tsx                  # Landing page
+├── components/
+│   ├── ui/                       # Reusable UI components
+│   └── sidebar.tsx               # Dashboard sidebar
+├── lib/
+│   ├── supabase/
+│   │   ├── client.ts             # Browser Supabase client
+│   │   └── server.ts             # Server Supabase client
+│   └── utils.ts                  # cn() utility
+├── types/index.ts                # Shared TypeScript types
+├── middleware.ts                  # Route auth protection
+├── supabase-schema.sql           # Database schema (run in Supabase)
+└── .env.local.example            # Environment variable template
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Available Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production |
+| `npm run start` | Start the production server |
+| `npm run lint` | Run ESLint |
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Roadmap
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [x] Auth (sign up / log in)
+- [x] Dashboard with stats
+- [x] Kanban board for application tracking
+- [x] Profile manager
+- [ ] Chrome extension — autofill application forms
+- [ ] Resume / document storage
+- [ ] Email reminders and follow-up nudges
+- [ ] Analytics & insights on your job search
+
+---
+
+## Contributing
+
+Contributions, issues, and feature requests are welcome!  
+Feel free to open an issue or submit a pull request.
+
+---
+
+## License
+
+This project is open source. See [LICENSE](LICENSE) for details.
